@@ -6,7 +6,11 @@
 
 .max-characters {
   display: flex;
-  justify-content: flex-end;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: spacers.getSpacer(3xs) spacers.getSpacer(l);
+  width: max-content;
+  max-width: 100%;
   padding-top: spacers.getSpacer(2xs);
   padding-right: 2px;
   font-size: font-settings.$font-size-sm;
@@ -15,6 +19,14 @@
   @media (min-width: map.get(breakpoints.$grid-breakpoints, md)) {
     line-height: font-settings.$lineheight-size-md;
     font-size: font-settings.$font-size-md;
+  }
+
+  &__counter {
+    white-space: nowrap;
+
+    &:first-child {
+      margin-left: auto;
+    }
   }
 
   &--on-dark {
