@@ -10,6 +10,7 @@ import { AnalyticsId, AVERAGE_CHARACTER_WIDTH_PX, FormOnColor, LanguageLocales }
 import { useIdWithFallback } from '../../hooks/useIdWithFallback';
 import { useLanguage } from '../../hooks/useLanguage';
 import { getAriaDescribedBy } from '../../utils/accessibility';
+import { formatResource } from '../../utils/resource';
 import { uuid } from '../../utils/uuid';
 import ErrorWrapper from '../ErrorWrapper';
 import { renderLabel } from '../Label/utils';
@@ -223,6 +224,7 @@ const Textarea: React.FC<TextareaProps> = props => {
             maxCharacters={maxCharacters}
             length={textareaInput.toString().length}
             maxText={mergedResources.characters}
+            errorText={formatResource(mergedResources.characterText, maxCharacters)}
             onColor={onColor}
             maxWidth={maxWidth}
           />

@@ -16,6 +16,7 @@ import { useLanguage } from '../../hooks/useLanguage';
 import { getColor } from '../../theme/currys';
 import { getAriaDescribedBy } from '../../utils/accessibility';
 import { mergeRefs } from '../../utils/refs';
+import { formatResource } from '../../utils/resource';
 import ErrorWrapper from '../ErrorWrapper';
 import Icon, { IconSize } from '../Icon';
 import { renderLabel } from '../Label/utils';
@@ -307,6 +308,7 @@ const Input: React.FC<InputProps> = props => {
             maxCharacters={maxCharacters}
             length={input.toString().length}
             maxText={mergedResources.characters}
+            errorText={formatResource(mergedResources.characterText, maxCharacters)}
             onColor={onColor}
             maxWidth={maxWidth}
           />

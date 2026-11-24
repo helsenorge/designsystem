@@ -131,6 +131,31 @@ export const MaxCharacters: Story = {
   ),
 };
 
+const exceededText = 'Dette er for mange tegn for feltet';
+
+export const MaxCharactersExceeded: Story = {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  render: ({ showIcon, ...rest }: InputProps & { showIcon?: boolean }) => (
+    <>
+      <Input {...rest} label={<Label labelTexts={[{ text: 'Smalt felt' }]} />} maxCharacters={10} width={5} defaultValue={exceededText} />
+      <Input {...rest} label={<Label labelTexts={[{ text: 'Bredt felt' }]} />} maxCharacters={20} width={50} defaultValue={exceededText} />
+    </>
+  ),
+};
+
+export const MaxCharactersExceededErrorText: Story = {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  render: ({ showIcon, ...rest }: InputProps & { showIcon?: boolean }) => (
+    <Input
+      {...rest}
+      label={<Label labelTexts={[{ text: 'Skriv inn din tekst' }]} />}
+      maxCharacters={10}
+      width={5}
+      defaultValue="Elleve tegn"
+    />
+  ),
+};
+
 export const AfterInputChildren: Story = {
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   render: ({ showIcon, ...rest }: InputProps & { showIcon?: boolean }) => (
