@@ -15,7 +15,7 @@ interface MaxCharactersProps {
   errorText?: string;
   /** Changes the visuals of the textarea */
   onColor?: keyof typeof FormOnColor;
-  /** Max width of the input field the counter belongs to */
+  /** Max width of the component */
   maxWidth?: string;
 }
 
