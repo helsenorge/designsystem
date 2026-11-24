@@ -913,6 +913,7 @@
     "generate:cssdefinitions": "typed-scss-modules \"src/**/*.module.scss\" --nameFormat none --exportType default --includePaths node_modules ../../node_modules",
     "generate:scssexports": "node __scripts__/gen-scss-exports.mjs",
     "generate:deepexports": "node __scripts__/gen-deep-exports.mjs",
+    "scrape:productiontokens": "node __scripts__/scrape-production-tokens.mjs",
     "eslint": "eslint \"src/**/*.{ts,tsx}\"",
     "eslint:fix": "npm run eslint -- --fix",
     "stylelint": "stylelint \"src/**/*.{css,scss}\"",

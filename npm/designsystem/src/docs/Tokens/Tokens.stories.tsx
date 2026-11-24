@@ -1,10 +1,9 @@
-import { useEffect, useState } from 'react';
-
 import { Docs } from 'frankenstein-build-tools';
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import TokensExample from './TokensExample';
+import TokensList from './TokensList';
 
 const meta = {
   title: '@helsenorge/designsystem-react/scss/Tokens',
@@ -32,30 +31,5 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  render: () => {
-    const [vars, setVars] = useState<Record<string, string>>({});
-    const [sortedKeysGlobal, setSortedKeysGlobal] = useState({});
-
-    useEffect(() => {
-      const styles = getComputedStyle(document.documentElement);
-      const rootVars: Record<string, string> = {};
-      for (let i = 0; i < styles.length; i++) {
-        const propName = styles[i];
-        if (propName.startsWith('--')) {
-          if (!propName.startsWith('--core-space')) rootVars[propName] = styles.getPropertyValue(propName).trim();
-        }
-      }
-      const sortedKeys = Object.keys(rootVars).sort();
-      setVars(rootVars);
-      setSortedKeysGlobal(sortedKeys);
-    }, []);
-
-    return (
-      <div>
-        {Object.entries(sortedKeysGlobal).map(([key, name]) => (
-          <TokensExample key={key} colorName={name as string} color={vars[name as string]} />
-        ))}
-      </div>
-    );
-  },
+  render: () => <TokensList />,
 };
