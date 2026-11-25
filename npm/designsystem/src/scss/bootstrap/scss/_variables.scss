@@ -1,6 +1,7 @@
 @use 'sass:map';
 @use 'sass:color';
 @use 'sass:list';
+@use '../../spacers' as designsystem-spacers;
 // stylelint-disable scss/comment-no-empty, scss/no-global-function-names
 
 // Variables
@@ -127,25 +128,9 @@ $enable-deprecation-messages: true !default;
 
 $spacer: 1rem !default;
 $spacers: () !default;
-$spacers: map.merge(
-  (
-    0: 0,
-    1: (
-      $spacer * 0.25,
-    ),
-    2: (
-      $spacer * 0.5,
-    ),
-    3: $spacer,
-    4: (
-      $spacer * 1.5,
-    ),
-    5: (
-      $spacer * 3,
-    ),
-  ),
-  $spacers
-);
+
+// Designsystemets spacing-skala i stedet for Bootstraps standardverdier (0.25rem–3rem)
+$spacers: map.merge(designsystem-spacers.$spacers, $spacers);
 
 // This variable affects the `.h-*` and `.w-*` classes.
 $sizes: () !default;

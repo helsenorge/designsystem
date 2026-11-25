@@ -435,3 +435,61 @@ Oppgrader motion til v14.
 4. I PR-beskrivelsen: noter gammel og ny motion-versjon, eller skriv
    "motion ikke direkte avhengighet" hvis ingen treff.
 ```
+
+## Spacing-klassene i `helsenorge.css` bruker designsystemets spacing-skala
+
+`scss/helsenorge.scss` (som bygges til `helsenorge.css`) genererte tidligere spacing-klassene fra bootstrap-grid (`.m-*`, `.p-*`, `.mt-*`,
+`.px-md-*`, `.mb-n*` osv.) med Bootstraps standardverdier. Nå brukes designsystemets `$spacers`, slik at tallene matcher `getSpacer()` og
+`--core-space-*`. Grid-gutters (30px) og breakpoints er **uendret**.
+
+Endringen ligger i `scss/bootstrap/scss/_variables.scss`, så den gjelder også prosjekter som importerer Bootstrap-variablene direkte og
+bruker `map-get($spacers, n)` / `map.get($spacers, n)` i egen SCSS.
+
+| Klasse-suffiks | Før (Bootstrap) | Nå (designsystem) |
+| -------------- | --------------- | ----------------- |
+| `-1`           | 0.25rem         | 0.125rem          |
+| `-2`           | 0.5rem          | 0.25rem           |
+| `-3`           | 1rem            | 0.5rem            |
+| `-4`           | 1.5rem          | 0.75rem           |
+| `-5`           | 3rem            | 1rem              |
+| `-6` – `-13`   | fantes ikke     | 1.5rem – 8rem     |
+
+Prosjekter som allerede satte `$spacers: spacers.$spacers;` før `@import '@helsenorge/designsystem-react/scss/helsenorge.scss'` (f.eks.
+HN-CMS) får samme resultat som før, og kan fjerne denne workarounden.
+
+### Agent-prompt
+
+```
+Tilpass bruk av spacing-klasser fra helsenorge.css til ny spacing-skala.
+
+1. Sjekk om kodebasen er berørt:
+   - Søk etter 'scss/helsenorge' og 'helsenorge.css' i scss/ts/tsx/html/cshtml.
+   - Hvis prosjektet bruker sin egen Bootstrap (npm-pakken 'bootstrap',
+     'react-bootstrap' eller bootstrap.min.css) og ikke helsenorge.css:
+     hopp over og noter det i PR-beskrivelsen.
+
+2. Hvis prosjektet har en workaround som setter
+   '$spacers: <designsystem-spacers>.$spacers;' før import av
+   helsenorge.scss: fjern workarounden (inkludert @use av spacers hvis
+   den ikke brukes ellers). Ingen andre endringer trengs.
+
+3. Ellers: finn bruk av spacing-klasser med suffiks 1–5, inkludert
+   responsive og negative varianter. Regex for className/class:
+     \b(m|p)[trblxy]?(-(sm|md|lg|xl))?-n?[1-5]\b
+   Sjekk også klasser som bygges dynamisk (template strings, classnames()).
+   Ikke rør Tailwind-klasser eller klasser i prosjekter med egen Bootstrap.
+   Søk også i SCSS etter 'map-get($spacers' og 'map.get($spacers' i filer
+   som importerer 'designsystem-react/scss/bootstrap/scss/variables'.
+
+4. Bytt suffiks slik at pikselverdien beholdes:
+     -1 -> -2   (0.25rem)
+     -2 -> -3   (0.5rem)
+     -3 -> -5   (1rem)
+     -4 -> -6   (1.5rem)
+     -5 -> -8   (3rem)
+   Eksempel: 'pt-5 pb-5' -> 'pt-8 pb-8', 'mb-md-3' -> 'mb-md-5'.
+   Hvis designer heller ønsker ny verdi fra skalaen, spør brukeren.
+
+5. Verifiser visuelt (storybook/visual regression/manuell sjekk av sider
+   med endrede klasser) og list endrede filer i PR-beskrivelsen.
+```
