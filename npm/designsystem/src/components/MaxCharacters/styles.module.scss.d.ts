@@ -1,5 +1,6 @@
 export type Styles = {
   'max-characters': string;
+  'max-characters__counter': string;
   'max-characters--invalid': string;
   'max-characters--on-dark': string;
 };

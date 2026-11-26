@@ -131,7 +131,7 @@ export type HNDesignsystemTextArea = {
    */
   characters: string;
   /**
-   * Du kan skrive maks {0}  tegn
+   * Du kan skrive maks {0} tegn
    */
   characterText: string;
 };

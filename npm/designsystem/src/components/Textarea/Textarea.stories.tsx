@@ -110,6 +110,28 @@ export const MaxCharacters: Story = {
   ),
 };
 
+export const MaxCharactersExceeded: Story = {
+  render: args => (
+    <>
+      <Textarea
+        {...args}
+        label={<Label labelTexts={[{ text: 'Smalt felt' }]} />}
+        maxCharacters={10}
+        width={20}
+        marginBottom
+        defaultValue="Dette er for mange tegn for feltet"
+      />
+      <Textarea
+        {...args}
+        label={<Label labelTexts={[{ text: 'Bredt felt' }]} />}
+        maxCharacters={20}
+        width={50}
+        defaultValue="Dette er for mange tegn for feltet"
+      />
+    </>
+  ),
+};
+
 export const Controlled: Story = {
   render: ({ ...rest }) => {
     const [valueWithoutMax, setValueWithoutMax] = useState('Startverdi');
