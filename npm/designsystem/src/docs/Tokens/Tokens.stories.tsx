@@ -11,7 +11,10 @@ const meta = {
   parameters: {
     docs: {
       page: (): React.JSX.Element => (
-        <Docs component={TokensExample} supernovaLink="https://frankenstein.helsenorge.design/latest/komponenter/badge/bruk-TCKiSYLz" />
+        <Docs
+          component={TokensExample}
+          supernovaLink="https://frankenstein.helsenorge.design/latest/fundament/fargetokens/introduksjon-OFRV166s"
+        />
       ),
       description: {
         component: '',

@@ -43,7 +43,7 @@
   padding: 1.5rem;
   border: solid 1px #eae7e7;
   border-radius: 8px;
-  background-color: #faf9f9;
+  background-color: #fff;
 }
 
 .token-filters__row {
@@ -52,6 +52,12 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem 1.5rem;
+}
+
+.token-filters .token-filters__row select {
+  field-sizing: content;
+  text-align: left;
+  text-align-last: left;
 }
 
 .token-types {
@@ -86,6 +92,14 @@
 }
 
 .token-container--legacy {
+  background-color: #fdf8df;
+
+  .token-text {
+    color: #764f00;
+  }
+}
+
+.token-container--not-in-production {
   background-color: #fff2ea;
 
   .token-text {
@@ -94,7 +108,7 @@
 }
 
 .token-type--legacy {
-  color: #a31f0e;
+  color: #764f00;
   font-weight: 700;
 }
 
@@ -104,8 +118,22 @@
   gap: 0.25rem;
   padding: 0 0.5rem;
   border-radius: 4px;
+  background-color: #f7e1d2;
+  color: #a31f0e;
+  font-size: 0.875rem;
+}
+
+.token-warning--legacy {
   background-color: #fcf2bf;
   color: #764f00;
+}
+
+.token-core-label,
+.token-core-hint {
+  color: #a31f0e;
+}
+
+.token-core-hint {
   font-size: 0.875rem;
 }
 
@@ -114,7 +142,20 @@
   font-size: 0.875rem;
 }
 
-.token-warning--legacy {
-  background-color: #f7e1d2;
-  color: #a31f0e;
+.token-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0 0.25rem;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #4f4f4f;
+  font-size: 0.875rem;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    background-color: #eae7e7;
+  }
 }
