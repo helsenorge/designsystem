@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 
 import { action } from 'storybook/actions';
 
@@ -6,15 +6,6 @@ import type { StoryObj, Meta } from '@storybook/react-vite';
 
 import Panel from './Panel';
 import { PanelDocs } from './Paneldocs';
-import Badge from '../Badge';
-import Icon, { IconSize } from '../Icon';
-import PdfFile from '../Icons/PdfFile';
-import Input from '../Input';
-import Label from '../Label';
-import StatusDot from '../StatusDot';
-import { PanelLayout, PanelStacking, PanelStatus, PanelVariant } from './constants';
-import Title from '../Title/Title';
-import Toggle from '../Toggle';
 import {
   Dokumentliste,
   DokumentlisteDeling,
@@ -24,7 +15,21 @@ import {
   PasientReiser,
   TimeAvtale,
 } from './PanelExamples';
+import { LanguageLocales } from '../../constants';
+import LanguageProvider from '../../utils/language';
+import Badge from '../Badge';
+import Dropdown from '../Dropdown';
 import Duolist, { DuolistGroup } from '../Duolist';
+import Icon, { IconSize } from '../Icon';
+import Globe from '../Icons/Globe';
+import PdfFile from '../Icons/PdfFile';
+import Input from '../Input';
+import Label from '../Label';
+import Spacer from '../Spacer';
+import StatusDot from '../StatusDot';
+import { PanelLayout, PanelStacking, PanelStatus, PanelVariant } from './constants';
+import Title from '../Title/Title';
+import Toggle from '../Toggle';
 
 const meta = {
   title: '@helsenorge/designsystem-react/Components/Panel',
@@ -1144,4 +1149,73 @@ export const SupernovaStrukturerInnholdet: Story = {
       </Panel.A>
     </Panel>
   ),
+};
+
+export const WithLanguageProvider: Story = {
+  args: {},
+  parameters: {
+    docs: {
+      source: {
+        language: 'tsx',
+        code: ` 
+<Panel {...args}>
+  <Panel.PreContainer>
+    <PreviewContainer>{'Precontainer'}</PreviewContainer>
+  </Panel.PreContainer>
+  <Panel.A>
+    <PreviewContainer>{'Content A'}</PreviewContainer>
+  </Panel.A>
+  <Panel.B>
+    <PreviewContainer>{'Content B'}</PreviewContainer>
+  </Panel.B>
+  <Panel.C>
+    <PreviewContainer>{'Content C'}</PreviewContainer>
+  </Panel.C>
+</Panel>`,
+      },
+    },
+  },
+  render: args => {
+    const [language, setLanguage] = useState<LanguageLocales>(LanguageLocales.ENGLISH);
+
+    return (
+      <LanguageProvider<LanguageLocales> language={language}>
+        <Dropdown svgIcon={Globe} triggerText="Velg språk">
+          <Dropdown.SingleSelectItem text={'English'} asChild>
+            <button onClick={() => setLanguage(LanguageLocales.ENGLISH)} />
+          </Dropdown.SingleSelectItem>
+          <Dropdown.SingleSelectItem text={'Bokmål'} asChild defaultSelected>
+            <button onClick={() => setLanguage(LanguageLocales.NORWEGIAN)} />
+          </Dropdown.SingleSelectItem>
+          <Dropdown.SingleSelectItem text={'Nynorsk'} asChild defaultSelected>
+            <button onClick={() => setLanguage(LanguageLocales.NORWEGIAN_NYNORSK)} />
+          </Dropdown.SingleSelectItem>
+          <Dropdown.SingleSelectItem text={'Nordsamisk'} asChild defaultSelected>
+            <button onClick={() => setLanguage(LanguageLocales.SAMI_NORTHERN)} />
+          </Dropdown.SingleSelectItem>
+        </Dropdown>
+        <Spacer size="m" />
+        <Panel {...args}>
+          <Panel.PreContainer>
+            <PreviewContainer>{'Precontainer'}</PreviewContainer>
+          </Panel.PreContainer>
+          <Panel.A>
+            <PreviewContainer>{'Content A'}</PreviewContainer>
+          </Panel.A>
+          <Panel.B>
+            <PreviewContainer>{'Content B'}</PreviewContainer>
+          </Panel.B>
+          <Panel.C>
+            <PreviewContainer>{'Content C'}</PreviewContainer>
+          </Panel.C>
+          <Panel.ExpandedContent>
+            <Title appearance="title4" htmlMarkup="h4">
+              {'Dette er skjult'}
+            </Title>
+            <p>{'Men når man åpner expanderen vil det vises'}</p>
+          </Panel.ExpandedContent>
+        </Panel>
+      </LanguageProvider>
+    );
+  },
 };
