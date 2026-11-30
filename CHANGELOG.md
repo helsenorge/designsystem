@@ -1,3 +1,13 @@
+## [17.0.0-beta.2](https://github.com/helsenorge/designsystem/compare/v16.5.1...v17.0.0-beta.2) (2026-11-30)
+
+### Bug Fixes
+
+- bootstrap bruker designsystemets spacers
+  ([6ecf527](https://github.com/helsenorge/designsystem/commit/6ecf527980008e244852f8f44cd9927d49858b07)), closes
+  [#391104](https://github.com/helsenorge/designsystem/issues/391104)
+- typeError for MaxCharacters ([fb3e324](https://github.com/helsenorge/designsystem/commit/fb3e324e995b5c8f1e939b8c827c48207d73523d)),
+  closes [#388342](https://github.com/helsenorge/designsystem/issues/388342)
+
 ## [17.0.0-beta.1](https://github.com/helsenorge/designsystem/compare/v16.4.0...v17.0.0-beta.1) (2026-11-18)
 
 ### Features
