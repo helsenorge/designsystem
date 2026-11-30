@@ -24,6 +24,7 @@ import FilterButtonAndChipsWrapper from './FilterButtonAndChipsWrapper/FilterBut
 import FilterDrawer from './FilterDrawer/FilterDrawer';
 import FilterOverviewLinkList from './FilterOverviewLinkList/FilterOverviewLinkList';
 import FilterOverviewSearch from './FilterOverviewSearch/FilterOverviewSearch';
+import FilterOverviewToggle from './FilterOverviewToggle/FilterOverviewToggle';
 import FilterResultCountAndSortWrapper from './FilterResultCountAndSortWrapper/FilterResultCountAndSortWrapper';
 import FilterSearch from './FilterSearch/FilterSearch';
 import FilterSort from './FilterSort/FilterSort';
@@ -414,6 +415,7 @@ export const LoggOverBrukExample: Story = {
     type LoggFilterType = {
       who: string[];
       where: Clients;
+      onlyYou: boolean;
     };
 
     const whoOptions = [
@@ -430,6 +432,7 @@ export const LoggOverBrukExample: Story = {
     const { filterOptions, getLabel } = createFilterConfig<LoggFilterType>({
       who: { options: whoOptions, getLabel: o => o.displaytext },
       where: { options: whereOptions, getLabel: o => o.value },
+      onlyYou: { options: [{ value: true, label: 'Kun egen bruk' }], getLabel: o => o.label },
     });
 
     type LogginnslagFilterViews = 'overview' | 'who' | 'where';
@@ -443,6 +446,7 @@ export const LoggOverBrukExample: Story = {
         return values.some(v => (v === 'you' && item.isYou) || (v === 'others' && !item.isYou));
       },
       where: (item, value) => value === 'Alle' || item.where === value,
+      onlyYou: (item, value) => !value || item.isYou,
     };
 
     const filtered = filterItems(dokumentMockData, filter.filters, filterMatchers);
@@ -450,6 +454,7 @@ export const LoggOverBrukExample: Story = {
     const logginnslagFilterLabels: Record<keyof LoggFilterType, string> = {
       who: 'Hvem',
       where: 'Hvor',
+      onlyYou: 'Vis kun egen bruk',
     };
 
     return (
@@ -476,6 +481,11 @@ export const LoggOverBrukExample: Story = {
                 { filterKey: 'who', title: logginnslagFilterLabels.who },
                 { filterKey: 'where', title: logginnslagFilterLabels.where },
               ]}
+            />
+            <FilterOverviewToggle
+              label={[{ text: logginnslagFilterLabels.onlyYou }]}
+              checked={!!filter.filters.onlyYou}
+              onChange={e => (e.target.checked ? filter.setFilter('onlyYou', true) : filter.removeFilter('onlyYou'))}
             />
           </FilterDrawer.Overview>
           <FilterDrawer.View id="who" title={logginnslagFilterLabels.who} onReset={() => filter.removeFilter('who')}>

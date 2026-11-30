@@ -2,6 +2,7 @@ import cn from 'classnames';
 
 import type { FilterSearchProps } from '../FilterSearch/FilterSearch';
 
+import FilterOverviewItem from '../FilterOverviewItem/FilterOverviewItem';
 import FilterSearch from '../FilterSearch/FilterSearch';
 
 import styles from './styles.module.scss';
@@ -17,9 +18,9 @@ const FilterOverviewSearch: React.FC<FilterOverviewSearchProps> = props => {
   const { wrapperClassName, testId, ...filterSearchProps } = props;
 
   return (
-    <div className={cn(styles['filter-overview-search'], wrapperClassName)} data-testid={testId}>
+    <FilterOverviewItem className={cn(styles['filter-overview-search'], wrapperClassName)} testId={testId}>
       <FilterSearch {...filterSearchProps} />
-    </div>
+    </FilterOverviewItem>
   );
 };
 
