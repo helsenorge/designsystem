@@ -1,3 +1,13 @@
+## [16.6.0](https://github.com/helsenorge/designsystem/compare/v16.5.1...v16.6.0) (2026-11-30)
+
+### Features
+
+* **filter:** nytt komponent filteroverviewtoggle ([10e4a58](https://github.com/helsenorge/designsystem/commit/10e4a58398268a3b2cd16a4545b0a87f4d4edfcc)), closes [#388174](https://github.com/helsenorge/designsystem/issues/388174)
+
+### Bug Fixes
+
+* typeError for MaxCharacters ([fb3e324](https://github.com/helsenorge/designsystem/commit/fb3e324e995b5c8f1e939b8c827c48207d73523d)), closes [#388342](https://github.com/helsenorge/designsystem/issues/388342)
+
 ## [16.5.1](https://github.com/helsenorge/designsystem/compare/v16.5.0...v16.5.1) (2026-11-23)
 
 ### Bug Fixes
