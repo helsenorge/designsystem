@@ -14,6 +14,8 @@ export { default as FilterOverviewLinkList } from './FilterOverviewLinkList';
 export * from './FilterOverviewLinkList';
 export { default as FilterOverviewSearch } from './FilterOverviewSearch';
 export * from './FilterOverviewSearch';
+export { default as FilterOverviewToggle } from './FilterOverviewToggle';
+export * from './FilterOverviewToggle';
 export { default as FilterResultCountAndSortWrapper } from './FilterResultCountAndSortWrapper';
 export * from './FilterResultCountAndSortWrapper';
 export { default as FilterStateWrapper } from './FilterStateWrapper';

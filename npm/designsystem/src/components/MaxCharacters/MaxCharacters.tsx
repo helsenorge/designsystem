@@ -36,7 +36,7 @@ const MaxCharacters: React.FC<MaxCharactersProps> = ({ maxCharacters, maxText, e
       className={counterTextClass}
       style={{ minWidth: maxWidth ? `min(${maxWidth}, 100%)` : '100%' }}
     >
-      {progress > 1 && errorText && <span className={styles['max-characters__error-text']}>{errorText}</span>}
+      {progress > 1 && errorText && <span>{errorText}</span>}
       <span className={styles['max-characters__counter']}>{`${length}/${maxCharacters} ${maxText}`}</span>
     </div>
   );
