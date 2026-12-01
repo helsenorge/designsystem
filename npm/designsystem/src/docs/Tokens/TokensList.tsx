@@ -97,7 +97,7 @@ function TokensList(): React.JSX.Element {
         <div className="token-filters__row">
           <FilterSort
             value={colorCategory}
-            resources={{ sortLabel: 'Fargekategori' }}
+            resources={{ sortLabel: 'Concept' }}
             onChange={(e): void => setColorCategory(e.target.value as ColorCategory | 'all')}
           >
             <option value="all">{'Alle'}</option>
