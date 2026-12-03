@@ -1,3 +1,14 @@
+## [16.6.1](https://github.com/helsenorge/designsystem/compare/v16.6.0...v16.6.1) (2026-12-03)
+
+### Features
+
+* panel og dropdown får samisk og nynorsk ([34dc076](https://github.com/helsenorge/designsystem/commit/34dc076a703ee8487bc2f812bec594d78b18fab7)), closes [#391444](https://github.com/helsenorge/designsystem/issues/391444)
+
+### Bug Fixes
+
+* changelog slackMelding for beta ([256f37e](https://github.com/helsenorge/designsystem/commit/256f37e97024b04adac848f545394e626a4b8c9a)), closes [#384259](https://github.com/helsenorge/designsystem/issues/384259)
+* useReturnFocusOnUnmount focus fix ([894feb1](https://github.com/helsenorge/designsystem/commit/894feb1d48a7a665ee744bf41fc51afb60b2234f)), closes [#391456](https://github.com/helsenorge/designsystem/issues/391456)
+
 ## [16.6.0](https://github.com/helsenorge/designsystem/compare/v16.5.1...v16.6.0) (2026-11-30)
 
 ### Features
