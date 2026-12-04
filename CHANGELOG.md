@@ -1,3 +1,9 @@
+## [16.7.0](https://github.com/helsenorge/designsystem/compare/v16.6.1...v16.7.0) (2026-12-04)
+
+### Features
+
+* **icon:** sparkle har fått xs og xxs varianter ([3540b18](https://github.com/helsenorge/designsystem/commit/3540b189046c804bdb3d4178b6fcf06659f96f6d)), closes [#391745](https://github.com/helsenorge/designsystem/issues/391745)
+
 ## [16.6.1](https://github.com/helsenorge/designsystem/compare/v16.6.0...v16.6.1) (2026-12-03)
 
 ### Features
