@@ -228,9 +228,7 @@ function TokensList(): React.JSX.Element {
           </div>,
           document.body
         )}
-      <p className="token-source">
-        {`Produksjonstokens hentet fra helsenorge.no ${productionTokens.scrapedAt}. Kjør «npm run scrape:productiontokens» for å oppdatere.`}
-      </p>
+      <p className="token-source">{`Produksjonstokens hentet fra helsenorge.no ${productionTokens.scrapedAt}.`}</p>
       {solidTokens.map(token => (
         <TokenItem key={token.name} colorName={token.name} color={token.value} type={token.type} inProduction={token.inProduction} />
       ))}
