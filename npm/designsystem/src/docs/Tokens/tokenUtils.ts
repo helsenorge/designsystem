@@ -24,6 +24,10 @@ export interface TokenFilter {
   onlyNotInProduction?: boolean;
   /** Only show tokens that are being phased out */
   onlyLegacy?: boolean;
+  /** Hide tokens that are not yet published on helsenorge.no */
+  hideNotInProduction?: boolean;
+  /** Hide tokens that are being phased out */
+  hideLegacy?: boolean;
   /** Only show semantic color tokens in this category, e.g. --color-action-* */
   colorCategory?: ColorCategory | 'all';
 }
@@ -43,38 +47,41 @@ export const getTokenType = (name: string, legacyNames: Set<string>, currentName
 
 export const isColorValue = (value: string): boolean => /^(#|rgb|hsl)/i.test(value.trim());
 
+export const isTransparent = (value: string): boolean => {
+  const v = value.trim().toLowerCase().replace(/\s+/g, '');
+  return v === 'transparent' || /^#([0-9a-f]{3}0|[0-9a-f]{6}00)$/.test(v) || /^(rgba|hsla)\(.*[,/]0(\.0+)?%?\)$/.test(v);
+};
+
 const normalize = (text: string): string => text.toLowerCase().replace(/\s+/g, '');
 
-/**
- * Every whitespace-separated term in the query must match either the token name
- * (e.g. "active", "blueberry") or its value (e.g. "#188097").
- */
+export const getColorCategory = (name: string): string | undefined => (name.startsWith('--color-') ? name.split('-')[3] : undefined);
+
 export const filterTokens = (tokens: Token[], filter: TokenFilter): Token[] => {
-  const terms = filter.query
-    .toLowerCase()
-    .split(/\s+/)
-    .filter(term => term.length > 0);
+  const terms = filter.query.toLowerCase().split(/\s+/).filter(Boolean);
+  const { types, onlyNotInProduction, onlyLegacy, hideNotInProduction, hideLegacy, colorCategory } = filter;
+
+  const matchesQuery = ({ name, value }: Token): boolean => {
+    const lowerName = name.toLowerCase();
+    const normalizedValue = normalize(value);
+    return terms.every(term => lowerName.includes(term) || normalizedValue.includes(normalize(term)));
+  };
 
   return tokens.filter(token => {
-    if (filter.types.length > 0 && !filter.types.includes(token.type)) {
-      return false;
-    }
-    if (filter.onlyNotInProduction && token.inProduction) {
-      return false;
-    }
-    if (filter.onlyLegacy && token.type !== 'legacy') {
-      return false;
-    }
-    if (filter.colorCategory && filter.colorCategory !== 'all' && getColorCategory(token.name) !== filter.colorCategory) {
-      return false;
-    }
-    const name = token.name.toLowerCase();
-    const value = normalize(token.value);
-    return terms.every(term => name.includes(term) || value.includes(normalize(term)));
+    const isLegacy = token.type === 'legacy';
+    const matchesType = types.length === 0 || types.includes(token.type);
+    const matchesCategory = !colorCategory || colorCategory === 'all' || getColorCategory(token.name) === colorCategory;
+    const matchesProductionFilter = (!onlyNotInProduction || !token.inProduction) && (!hideNotInProduction || token.inProduction);
+    const matchesLegacyFilter = (!onlyLegacy || isLegacy) && (!hideLegacy || !isLegacy);
+
+    return matchesType && matchesProductionFilter && matchesLegacyFilter && matchesCategory && matchesQuery(token);
   });
 };
 
-export const getColorCategory = (name: string): string | undefined => (name.startsWith('--color-') ? name.split('-')[3] : undefined);
+interface Rgb {
+  r: number;
+  g: number;
+  b: number;
+}
 
 interface Hsl {
   h: number;
@@ -82,71 +89,86 @@ interface Hsl {
   l: number;
 }
 
-const parseHsl = (value: string): Hsl | undefined => {
-  const v = value.trim().toLowerCase();
-  let r: number;
-  let g: number;
-  let b: number;
+const parseRgb = (value: string): Rgb | undefined => {
+  const color = value.trim().toLowerCase();
 
-  const hex = v.match(/^#([0-9a-f]{3,8})$/);
-  const rgb = v.match(/^rgba?\(\s*(\d+)[\s,]+(\d+)[\s,]+(\d+)/);
-  if (hex && [3, 4, 6, 8].includes(hex[1].length)) {
-    const digits = hex[1].length <= 4 ? hex[1].replace(/./g, c => c + c) : hex[1];
-    r = parseInt(digits.slice(0, 2), 16);
-    g = parseInt(digits.slice(2, 4), 16);
-    b = parseInt(digits.slice(4, 6), 16);
-  } else if (rgb) {
-    [r, g, b] = [Number(rgb[1]), Number(rgb[2]), Number(rgb[3])];
-  } else {
-    return undefined;
+  const hex = color.match(/^#([0-9a-f]+)$/)?.[1];
+  if (hex && [3, 4, 6, 8].includes(hex.length)) {
+    const digits = hex.length <= 4 ? hex.replace(/./g, char => char + char) : hex;
+    const channel = (start: number): number => parseInt(digits.slice(start, start + 2), 16);
+    return { r: channel(0), g: channel(2), b: channel(4) };
   }
 
-  r /= 255;
-  g /= 255;
-  b /= 255;
+  const rgb = color.match(/^rgba?\(\s*(\d+)[\s,]+(\d+)[\s,]+(\d+)/);
+  if (rgb) {
+    return { r: Number(rgb[1]), g: Number(rgb[2]), b: Number(rgb[3]) };
+  }
+
+  return undefined;
+};
+
+const getHue = (r: number, g: number, b: number, max: number, delta: number): number => {
+  if (max === r) return ((g - b) / delta) % 6;
+  if (max === g) return (b - r) / delta + 2;
+  return (r - g) / delta + 4;
+};
+
+const rgbToHsl = ({ r: red, g: green, b: blue }: Rgb): Hsl => {
+  const [r, g, b] = [red, green, blue].map(channel => channel / 255);
   const max = Math.max(r, g, b);
   const min = Math.min(r, g, b);
+  const delta = max - min;
   const l = (max + min) / 2;
-  const d = max - min;
-  if (d === 0) return { h: 0, s: 0, l };
 
-  const s = d / (1 - Math.abs(2 * l - 1));
-  let h: number;
-  if (max === r) h = ((g - b) / d) % 6;
-  else if (max === g) h = (b - r) / d + 2;
-  else h = (r - g) / d + 4;
-  return { h: (h * 60 + 360) % 360, s, l };
+  if (delta === 0) return { h: 0, s: 0, l };
+
+  const s = delta / (1 - Math.abs(2 * l - 1));
+  const h = (getHue(r, g, b, max, delta) * 60 + 360) % 360;
+  return { h, s, l };
 };
+
+const parseHsl = (value: string): Hsl | undefined => {
+  const rgb = parseRgb(value);
+  return rgb && rgbToHsl(rgb);
+};
+
+const GREY_SATURATION_LIMIT = 0.05;
 
 const compareByName = (a: Token, b: Token): number => a.name.localeCompare(b.name);
 
-/**
- * "color": greys first (light to dark), then by hue and lightness. Tokens with the exact same value end up
- * next to each other. Tokens without a color value (e.g. font sizes) come last.
- */
+interface ColoredToken {
+  token: Token;
+  hsl: Hsl | undefined;
+}
+
+const compareByColor = (a: ColoredToken, b: ColoredToken): number => {
+  // Tokens without a color value (e.g. font sizes) come last
+  if (!a.hsl || !b.hsl) {
+    return Number(!a.hsl) - Number(!b.hsl);
+  }
+
+  // Greys come before colors
+  const aIsGrey = a.hsl.s < GREY_SATURATION_LIMIT;
+  const bIsGrey = b.hsl.s < GREY_SATURATION_LIMIT;
+  if (aIsGrey !== bIsGrey) {
+    return aIsGrey ? -1 : 1;
+  }
+
+  const hueDifference = aIsGrey ? 0 : Math.round(a.hsl.h) - Math.round(b.hsl.h);
+  const lightnessDifference = b.hsl.l - a.hsl.l;
+  return hueDifference || lightnessDifference;
+};
+
+// Identical colors end up next to each other. Non-color values are only ordered by name
+const compareByValue = (a: ColoredToken, b: ColoredToken): number => (a.hsl ? a.token.value.localeCompare(b.token.value) : 0);
+
 export const sortTokens = (tokens: Token[], sort: TokenSort): Token[] => {
   if (sort === 'name') {
     return [...tokens].sort(compareByName);
   }
 
-  const withHsl = tokens.map(token => ({ token, hsl: parseHsl(token.value) }));
-  return withHsl
-    .sort((a, b) => {
-      if (!a.hsl || !b.hsl) {
-        return a.hsl ? -1 : b.hsl ? 1 : compareByName(a.token, b.token);
-      }
-      const aGrey = a.hsl.s < 0.05;
-      const bGrey = b.hsl.s < 0.05;
-      if (aGrey !== bGrey) return aGrey ? -1 : 1;
-      if (aGrey) {
-        return b.hsl.l - a.hsl.l || a.token.value.localeCompare(b.token.value) || compareByName(a.token, b.token);
-      }
-      return (
-        Math.round(a.hsl.h) - Math.round(b.hsl.h) ||
-        b.hsl.l - a.hsl.l ||
-        a.token.value.localeCompare(b.token.value) ||
-        compareByName(a.token, b.token)
-      );
-    })
-    .map(item => item.token);
+  return tokens
+    .map(token => ({ token, hsl: parseHsl(token.value) }))
+    .sort((a, b) => compareByColor(a, b) || compareByValue(a, b) || compareByName(a.token, b.token))
+    .map(({ token }) => token);
 };

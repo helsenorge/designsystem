@@ -9,14 +9,14 @@ import { IconSize } from '../../constants';
 import { palette } from '../../theme/palette';
 import './styles.scss';
 
-interface TokensExampleProps {
+interface TokenItemProps {
   colorName?: string;
   color?: string;
   type?: TokenType;
   inProduction?: boolean;
 }
 
-function TokensExample(props: TokensExampleProps): React.JSX.Element {
+function TokenItem(props: TokenItemProps): React.JSX.Element {
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -75,4 +75,4 @@ function TokensExample(props: TokensExampleProps): React.JSX.Element {
   );
 }
 
-export default TokensExample;
+export default TokenItem;
