@@ -295,6 +295,7 @@ export const IconList = [
   'SharedHealthData',
   'SharedHealthMeasurements',
   'Shield',
+  'ShieldSimple',
   'ShuntOperation',
   'Skeleton',
   'Skin',
