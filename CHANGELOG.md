@@ -1,3 +1,34 @@
+## [17.0.0](https://github.com/helsenorge/designsystem/compare/v16.8.0...v17.0.0) (2026-12-08)
+
+### Bug Fixes
+
+* **grid:** bootstrap griden bruker helsenorge breakpoints ([9dc7fba](https://github.com/helsenorge/designsystem/commit/9dc7fba118cfd14af16d0c0bd400f77a92db8a12)), closes [#392046](https://github.com/helsenorge/designsystem/issues/392046)
+
+## [17.0.0-beta.2](https://github.com/helsenorge/designsystem/compare/v16.5.1...v17.0.0-beta.2) (2026-11-30)
+
+### Bug Fixes
+
+* bootstrap bruker designsystemets spacers ([6ecf527](https://github.com/helsenorge/designsystem/commit/6ecf527980008e244852f8f44cd9927d49858b07)), closes [#391104](https://github.com/helsenorge/designsystem/issues/391104)
+
+## [17.0.0-beta.1](https://github.com/helsenorge/designsystem/compare/v16.4.0...v17.0.0-beta.1) (2026-11-18)
+
+### Features
+
+* oppdater til motion 14 ([8c1f710](https://github.com/helsenorge/designsystem/commit/8c1f710fb02186ecf672eacaed095c6db56c62a0)), closes [#390461](https://github.com/helsenorge/designsystem/issues/390461)
+
+### Bug Fixes
+
+* vitest configloader warning ([d6c6258](https://github.com/helsenorge/designsystem/commit/d6c6258529ef38f6cc8a3a9272bf9aa0f35a6a47)), closes [#383139](https://github.com/helsenorge/designsystem/issues/383139)
+* **anchorlink:** formevent to syntheticevent ([e476db3](https://github.com/helsenorge/designsystem/commit/e476db32f772106fccb9ad5836d3da5424fd09a5)), closes [#382610](https://github.com/helsenorge/designsystem/issues/382610)
+
+## [17.0.0-beta.0](https://github.com/helsenorge/designsystem/compare/v16.2.0...v17.0.0-beta.0) (2026-11-05)
+
+### Features
+
+* **button:** accessibility-character valg er fjernet fra arrow prop ([5428d94](https://github.com/helsenorge/designsystem/commit/5428d94054de4a7bf0a23fc06284cf1362fd0df3)), closes [#387735](https://github.com/helsenorge/designsystem/issues/387735)
+* **datepicker:** slett gamle datepicker og rename den nye ([67ade7b](https://github.com/helsenorge/designsystem/commit/67ade7bd854d538b03f0646951a10636ac0df92a)), closes [#386222](https://github.com/helsenorge/designsystem/issues/386222)
+* **table:** gammel table heter tableold og ny heter table ([d5a8ded](https://github.com/helsenorge/designsystem/commit/d5a8ded1b16a50b6aa54031083fa8f706e48b3f5)), closes [#388821](https://github.com/helsenorge/designsystem/issues/388821)
+
 ## [16.8.0](https://github.com/helsenorge/designsystem/compare/v16.7.0...v16.8.0) (2026-12-08)
 
 ### Features
