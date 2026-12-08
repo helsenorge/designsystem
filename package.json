@@ -89,7 +89,7 @@
   },
   "overrides": {
     "@types/react": "19.3.0",
-    "glob": "^13.0.1",
+    "glob": "^14.0.0",
     "@helsenorge/eslint-config": {
       "@helsenorge/designsystem-react": "^17.0.0-beta"
     }
