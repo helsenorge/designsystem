@@ -13,22 +13,19 @@ import Label, { Sublabel } from '@helsenorge/designsystem-react/components/Label
 import Validation from '@helsenorge/designsystem-react/components/Validation';
 import type { ValidationErrors } from '@helsenorge/designsystem-react/components/Validation/types';
 
-import Unsafe_DatePicker, {
-  Unsafe_DateAndTime,
-  type Unsafe_DatePickerHandle,
-  Unsafe_ISODateAndTime,
-  Unsafe_ISODatePicker,
-  Unsafe_TimeInput,
-} from '@helsenorge/datepicker/components/Unsafe_DatePicker';
-import Unsafe_DateRangeSelector from '@helsenorge/datepicker/components/Unsafe_DatePicker/Unsafe_DateRangeSelector';
-import type {
-  DateRangePreset,
-  ReadableRangeOption,
-} from '@helsenorge/datepicker/components/Unsafe_DatePicker/Unsafe_DateRangeSelector/constants';
-import { DateRangePresets } from '@helsenorge/datepicker/components/Unsafe_DatePicker/Unsafe_DateRangeSelector/utils';
+import DatePicker, {
+  DateAndTime,
+  ISODateAndTime,
+  ISODatePicker,
+  TimeInput,
+  type DatePickerHandle,
+} from '@helsenorge/datepicker/components/DatePicker';
+import DateRangeSelector from '@helsenorge/datepicker/components/DatePicker/DateRangeSelector';
+import type { DateRangePreset, ReadableRangeOption } from '@helsenorge/datepicker/components/DatePicker/DateRangeSelector/constants';
+import { DateRangePresets } from '@helsenorge/datepicker/components/DatePicker/DateRangeSelector/utils';
 
 const meta: Meta = {
-  title: 'Documentation/Examples/NewDatePicker',
+  title: 'Documentation/Examples/DatePicker',
   parameters: {
     docs: {
       description: {
@@ -89,7 +86,7 @@ export const DateWithRHForm: Story = {
             validate: value => validateDate(value),
           }}
           render={({ field }) => (
-            <Unsafe_DatePicker
+            <DatePicker
               {...args}
               errorText={errors?.avtale ? (errors?.avtale?.message as string) : undefined}
               value={field.value}
@@ -127,7 +124,7 @@ export const DateWithRHFormSetValue: Story = {
           name="avtale"
           control={control}
           render={({ field }) => (
-            <Unsafe_DatePicker
+            <DatePicker
               {...args}
               errorText={errors?.avtale ? (errors?.avtale?.message as string) : undefined}
               value={field.value}
@@ -174,7 +171,7 @@ export const DateAndTimeWithRHFormSetValue: Story = {
           name="avtale"
           control={control}
           render={({ field }) => (
-            <Unsafe_DateAndTime
+            <DateAndTime
               {...args}
               errorText={errors?.avtale ? (errors?.avtale?.message as string) : undefined}
               value={field.value}
@@ -222,7 +219,7 @@ export const TimeInputWithRHFormSetValue: Story = {
           name="tid"
           control={control}
           render={({ field }) => (
-            <Unsafe_TimeInput
+            <TimeInput
               {...args}
               errorText={errors?.tid ? (errors?.tid?.message as string) : undefined}
               value={field.value ?? undefined}
@@ -283,7 +280,7 @@ export const DateAndTimeWithRHForm: Story = {
             validate: value => validateDate(value),
           }}
           render={({ field }) => (
-            <Unsafe_DateAndTime
+            <DateAndTime
               {...args}
               errorText={errors?.avtale ? (errors?.avtale?.message as string) : undefined}
               value={field.value}
@@ -342,7 +339,7 @@ return (
         validate: value => validateDate(value),
       }}
       render={({ field }) => (
-        <Unsafe_ISODatePicker
+        <ISODatePicker
           {...args}
           errorText={errors?.avtale ? (errors?.avtale?.message as string) : undefined}
           value={field.value ?? undefined}
@@ -395,7 +392,7 @@ return (
             validate: value => validateDate(value),
           }}
           render={({ field }) => (
-            <Unsafe_ISODatePicker
+            <ISODatePicker
               {...args}
               errorText={errors?.avtale ? (errors?.avtale?.message as string) : undefined}
               value={field.value ?? undefined}
@@ -453,7 +450,7 @@ return (
         validate: value => validateDate(value),
       }}
       render={({ field }) => (
-        <Unsafe_ISODateAndTime
+        <ISODateAndTime
           {...args}
           errorText={errors?.avtale ? (errors?.avtale?.message as string) : undefined}
           value={field.value ?? undefined}
@@ -507,7 +504,7 @@ return (
             validate: value => validateDate(value),
           }}
           render={({ field }) => (
-            <Unsafe_ISODateAndTime
+            <ISODateAndTime
               {...args}
               errorText={errors?.avtale ? (errors?.avtale?.message as string) : undefined}
               value={field.value ?? undefined}
@@ -566,7 +563,7 @@ return (
         validate: value => validateDate(value),
       }}
       render={({ field }) => (
-        <Unsafe_ISODatePicker
+        <ISODatePicker
           {...args}
           errorText={errors?.reiseDate ? (errors?.reiseDate?.message as string) : undefined}
           value={field.value ?? undefined}
@@ -586,7 +583,7 @@ return (
       name="reiseTid"
       control={control}
       render={({ field }) => (
-        <Unsafe_TimeInput
+        <TimeInput
           {...args}
           errorText={errors?.reiseTid ? (errors?.reiseTid?.message as string) : undefined}
           value={field.value ?? undefined}
@@ -647,7 +644,7 @@ return (
             validate: value => validateDate(value),
           }}
           render={({ field }) => (
-            <Unsafe_ISODatePicker
+            <ISODatePicker
               {...args}
               errorText={errors?.reiseDate ? (errors?.reiseDate?.message as string) : undefined}
               value={field.value ?? undefined}
@@ -667,7 +664,7 @@ return (
           name="reiseTid"
           control={control}
           render={({ field }) => (
-            <Unsafe_TimeInput
+            <TimeInput
               {...args}
               errorText={errors?.reiseTid ? (errors?.reiseTid?.message as string) : undefined}
               value={field.value ?? undefined}
@@ -737,7 +734,7 @@ export const MultipleFields: Story = {
               validate: value => validateDate(value),
             }}
             render={({ field }) => (
-              <Unsafe_DatePicker
+              <DatePicker
                 {...args}
                 errorText={errors?.birthday?.message as string}
                 value={field.value}
@@ -759,8 +756,8 @@ export const DateRangeSelectorWithRHForm: Story = {
     type FormValues = { periode?: DateRangePreset };
 
     const firstRadioRef = useRef<HTMLInputElement>(null);
-    const fromRef = useRef<Unsafe_DatePickerHandle>(null);
-    const toRef = useRef<Unsafe_DatePickerHandle>(null);
+    const fromRef = useRef<DatePickerHandle>(null);
+    const toRef = useRef<DatePickerHandle>(null);
 
     const {
       control,
@@ -824,7 +821,7 @@ export const DateRangeSelectorWithRHForm: Story = {
                 },
               }}
               render={({ field }) => (
-                <Unsafe_DateRangeSelector
+                <DateRangeSelector
                   name={field.name}
                   options={options}
                   value={field.value}
@@ -885,7 +882,7 @@ export const WithTanstackForm: Story = {
         <form.Field
           name="avtale"
           children={field => (
-            <Unsafe_ISODatePicker
+            <ISODatePicker
               {...args}
               withClearButton
               value={field.state.value}

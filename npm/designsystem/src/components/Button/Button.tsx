@@ -18,8 +18,7 @@ export type ButtonVariant = 'fill' | 'outline' | 'borderless';
 export type ButtonSize = 'normal' | 'large';
 export type ButtonOnColor = 'onlight' | 'ondark';
 export type ButtonTags = 'button' | 'a';
-export type ButtonArrows =
-  'icon' | 'inline-accessible-right' | 'inline-accessible-up' | 'inline-accessible-down' | 'accessibility-character';
+export type ButtonArrows = 'icon' | 'inline-accessible-right' | 'inline-accessible-up' | 'inline-accessible-down';
 export type ButtonTextPosition = 'left' | 'centered';
 
 export interface ButtonProps extends Omit<HTMLButtonProps, 'onClick' | 'type'>, Omit<HTMLAnchorProps, 'onClick'>, AriaAttributes {
@@ -49,7 +48,7 @@ export interface ButtonProps extends Omit<HTMLButtonProps, 'onClick' | 'type'>, 
   onBlur?: () => void;
   /** Function that is called when clicked */
   onClick?: (
-    e?: React.MouseEvent<HTMLElement, MouseEvent> | React.FormEvent<unknown> | React.KeyboardEvent<HTMLUListElement> | null
+    e?: React.MouseEvent<HTMLElement, MouseEvent> | React.SyntheticEvent<unknown> | React.KeyboardEvent<HTMLUListElement> | null
   ) => void;
   /** Changes the button colors for different backgrounds. (Large not available in borderless variant) */
   size?: ButtonSize;
@@ -156,7 +155,7 @@ const Button: React.FC<ButtonProps> = props => {
   const getAccessibilityArrow = (): string | null => {
     const nonBreakSpace = '\u00A0\u00A0';
 
-    if (arrow === 'accessibility-character' || arrow === 'inline-accessible-right') {
+    if (arrow === 'inline-accessible-right') {
       return nonBreakSpace + '→';
     } else if (arrow === 'inline-accessible-up') {
       return nonBreakSpace + '↑';
