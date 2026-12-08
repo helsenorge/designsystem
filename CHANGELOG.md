@@ -1,3 +1,11 @@
+## [16.8.0](https://github.com/helsenorge/designsystem/compare/v16.7.0...v16.8.0) (2026-12-08)
+
+### Features
+
+* **icon:** nytt ikon shieldsimple ([c9712d5](https://github.com/helsenorge/designsystem/commit/c9712d52014a40d4fcd32f99c314b5e36b39ea10)), closes [#391850](https://github.com/helsenorge/designsystem/issues/391850)
+* **icon:** subcategory oppdatert med xxs versjon ([f4e02a0](https://github.com/helsenorge/designsystem/commit/f4e02a072316f2663f82362b4c77a1d3d566907d)), closes [#391999](https://github.com/helsenorge/designsystem/issues/391999)
+
+
 ## [16.7.0](https://github.com/helsenorge/designsystem/compare/v16.6.1...v16.7.0) (2026-12-04)
 
 ### Features
