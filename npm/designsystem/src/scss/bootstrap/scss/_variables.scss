@@ -2,6 +2,7 @@
 @use 'sass:color';
 @use 'sass:list';
 @use '../../spacers' as designsystem-spacers;
+@use '../../breakpoints' as designsystem-breakpoints;
 // stylelint-disable scss/comment-no-empty, scss/no-global-function-names
 
 // Variables
@@ -177,10 +178,10 @@ $paragraph-margin-bottom: 1rem !default;
 
 $grid-breakpoints: (
   xs: 0,
-  sm: 576px,
-  md: 768px,
-  lg: 992px,
-  xl: 1200px,
+  sm: map.get(designsystem-breakpoints.$grid-breakpoints, sm),
+  md: map.get(designsystem-breakpoints.$grid-breakpoints, md),
+  lg: map.get(designsystem-breakpoints.$grid-breakpoints, lg),
+  xl: map.get(designsystem-breakpoints.$grid-breakpoints, xl),
 ) !default;
 
 @include _assert-ascending($grid-breakpoints, '$grid-breakpoints');
@@ -190,11 +191,11 @@ $grid-breakpoints: (
 //
 // Define the maximum width of `.container` for different screen sizes.
 
+// Designsystemet har ingen xl-container; .container beholder lg-bredden fra xl og opp
 $container-max-widths: (
-  sm: 540px,
-  md: 720px,
-  lg: 960px,
-  xl: 1140px,
+  sm: map.get(designsystem-breakpoints.$container-max-widths, sm),
+  md: map.get(designsystem-breakpoints.$container-max-widths, md),
+  lg: map.get(designsystem-breakpoints.$container-max-widths, lg),
 ) !default;
 
 @include _assert-ascending($container-max-widths, '$container-max-widths');

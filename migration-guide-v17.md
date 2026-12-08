@@ -440,7 +440,7 @@ Oppgrader motion til v14.
 
 `scss/helsenorge.scss` (som bygges til `helsenorge.css`) genererte tidligere spacing-klassene fra bootstrap-grid (`.m-*`, `.p-*`, `.mt-*`,
 `.px-md-*`, `.mb-n*` osv.) med Bootstraps standardverdier. Nå brukes designsystemets `$spacers`, slik at tallene matcher `getSpacer()` og
-`--core-space-*`. Grid-gutters (30px) og breakpoints er **uendret**.
+`--core-space-*`. Se også [neste seksjon](#grid-klassene-i-helsenorgecss-bruker-designsystemets-breakpoints) for endrede breakpoints.
 
 Endringen ligger i `scss/bootstrap/scss/_variables.scss`, så den gjelder også prosjekter som importerer Bootstrap-variablene direkte og
 bruker `map-get($spacers, n)` / `map.get($spacers, n)` i egen SCSS.
@@ -492,4 +492,71 @@ Tilpass bruk av spacing-klasser fra helsenorge.css til ny spacing-skala.
 
 5. Verifiser visuelt (storybook/visual regression/manuell sjekk av sider
    med endrede klasser) og list endrede filer i PR-beskrivelsen.
+```
+
+## Grid-klassene i `helsenorge.css` bruker designsystemets breakpoints
+
+Bootstrap-gridet i `scss/helsenorge.scss` (som bygges til `helsenorge.css`) brukte Bootstraps standard breakpoints og container-bredder i
+stedet for designsystemets. Nå brukes verdiene fra `scss/_breakpoints.scss`, slik at gridet matcher `breakpoints` i `theme/grid.ts` og
+komponentene i designsystemet. Grid-gutter (30px) er **uendret**.
+
+Gjelder alle responsive klasser fra `helsenorge.css`: `.col-{bp}-*`, `.offset-{bp}-*`, `.order-{bp}-*`, `.d-{bp}-*`, `.flex-{bp}-*` og
+spacing-klasser som `.mb-{bp}-*`. Endringen ligger i `scss/bootstrap/scss/_variables.scss`, så den gjelder også prosjekter som importerer
+Bootstrap-variablene direkte og bruker `media-breakpoint-up()` / `make-col()` i egen SCSS.
+
+| Verdi                  | Før (Bootstrap)          | Nå (designsystem)         |
+| ---------------------- | ------------------------ | ------------------------- |
+| `xs`                   | 0                        | 0 (uendret)               |
+| `sm`                   | 576px                    | 564px                     |
+| `md`                   | 768px                    | 768px (uendret)           |
+| `lg`                   | 992px                    | 1088px                    |
+| `xl`                   | 1200px                   | 1450px                    |
+| `.container` max-width | 540 / 720 / 960 / 1140px | 528 / 612 / 1056 / 1056px |
+| `.container-xl`        | fantes                   | **fjernet**               |
+
+Navnene på breakpointene er de samme som før (`sm`, `md`, `lg`, `xl`), så ingen klasser er lagt til. Bare `.container-xl` er fjernet.
+
+Klasser uten breakpoint (`.col-6`, `.d-none`, `.mb-5` osv.) og `md`-klasser endrer ikke når de slår inn. Største endring i praksis er `lg`:
+f.eks. `col-lg-8 offset-lg-2` gjelder nå først fra 1088px, ikke 992px.
+
+### Agent-prompt
+
+```
+Tilpass bruk av grid- og responsive klasser fra helsenorge.css til
+designsystemets breakpoints.
+
+1. Sjekk om kodebasen er berørt:
+   - Søk etter 'scss/helsenorge' og 'helsenorge.css' i scss/ts/tsx/html/cshtml,
+     og etter imports av 'designsystem-react/scss/bootstrap/scss/'.
+   - Hvis prosjektet bruker sin egen Bootstrap (npm-pakken 'bootstrap',
+     'react-bootstrap' eller bootstrap.min.css) og ikke helsenorge.css:
+     hopp over og noter det i PR-beskrivelsen.
+
+2. Hvis prosjektet har en workaround som setter '$grid-breakpoints' eller
+   '$container-max-widths' til designsystemets
+   verdier før import av helsenorge.scss eller Bootstrap-variablene:
+   fjern workarounden. Ingen andre endringer trengs for den delen.
+
+3. Fjern eller erstatt bruk av '.container-xl' (finnes ikke lenger).
+   Bruk '.container' i stedet.
+
+4. Finn bruk av klasser med sm-, lg- eller xl-breakpoint i className/class
+   (inkludert template strings og classnames()):
+     \b(col|offset|order|d|flex|justify-content|align-items|align-self|[mp][trblxy]?)-(sm|lg|xl)-[a-z0-9-]+\b
+   Ikke rør Tailwind-klasser eller klasser i prosjekter med egen Bootstrap.
+
+5. For hvert treff: vurder om layouten fortsatt er riktig mellom gamle og
+   nye breakpoints (sm: 564–576px, lg: 992–1088px, xl: 1200–1450px).
+   Som regel er de nye verdiene ønsket, siden de matcher designsystemets
+   komponenter. Ikke endre klasser automatisk; list treffene og spør
+   brukeren hvis layouten ser feil ut.
+
+6. Sjekk egen SCSS som bruker media-breakpoint-up/down eller hardkodede
+   px-verdier (576, 992, 1200) sammen med grid-klasser, og bytt til
+   designsystemets breakpoints der det er ment å matche gridet.
+
+7. Verifiser visuelt på 1000px, 1100px, 1300px og 1500px bredde
+   (storybook/visual regression/manuell sjekk), og sjekk at '.container'
+   ikke blir for smal fra 1200px (maks 1056px, før 1140px). List endrede
+   filer i PR-beskrivelsen.
 ```
