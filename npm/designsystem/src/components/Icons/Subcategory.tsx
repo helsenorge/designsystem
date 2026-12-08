@@ -27,7 +27,15 @@ const Subcategory: React.FC<SvgPathProps> = ({ size, isHovered }: SvgPathProps):
     />
   );
 
-  return getIcon({ size, isHovered, normal: small, normalHover: smallHover, xSmall, xSmallHover });
+  const xxSmall = (
+    <path d="M10.135 9.754c0 3.115-.11 5.272.257 7.242.343 1.848 1.115 3.515 2.989 5.442 1.828 1.879 4.603 3.279 9.817 3.279h12.819l-8.445-8.87 2.027-1.931 11.612 12.195L29.817 39.21l-2.038-1.92 8.263-8.773H23.198c-5.782 0-9.35-1.584-11.824-4.127-2.235-2.298-3.285-4.457-3.735-6.882-.428-2.303-.304-4.864-.304-7.754h2.8Z" />
+  );
+
+  const xxSmallHover = (
+    <path d="M7.061 9.754c0 3.115-.109 5.272.257 7.242.344 1.848 1.116 3.515 2.99 5.442 1.828 1.879 4.603 3.279 9.817 3.279h15.892l-8.446-8.87 2.028-1.931 11.61 12.195L29.818 39.21l-2.038-1.92 8.262-8.773H20.125c-5.782 0-9.35-1.584-11.824-4.127-2.235-2.298-3.285-4.457-3.736-6.882-.428-2.303-.303-4.864-.303-7.754h2.8Z" />
+  );
+
+  return getIcon({ size, isHovered, normal: small, normalHover: smallHover, xSmall, xSmallHover, xxSmall, xxSmallHover });
 };
 
 export default Subcategory;
