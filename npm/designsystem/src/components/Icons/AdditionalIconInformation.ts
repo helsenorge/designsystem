@@ -361,4 +361,5 @@ export default {
   sparkle: { alternativeName: '', categories: 'System, Generisk' },
   subcategory: { alternativeName: '', categories: 'Generisk' },
   trashcaninline: { alternativeName: '', categories: 'System, Generisk' },
+  shieldsimple: { alternativeName: '', categories: '' },
 };

@@ -1,0 +1,5 @@
+.filter-overview-toggle {
+  // Toggle has a 2.75rem touch area. 0.8125rem vertical padding gives the same height as FilterLinkList.Link (1rem + 2.375rem chevron + 1rem)
+  padding-top: 0.8125rem;
+  padding-bottom: 0.8125rem;
+}

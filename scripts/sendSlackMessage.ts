@@ -17,8 +17,8 @@ import { URL } from 'node:url';
 function cleanupLine(line: string): string {
   let clean = line.trim();
 
-  // Replace leading "*" with "• "
-  clean = clean.replace(/^\*\s*/, '• ');
+  // Replace leading "*" or "-" with "• " (prettier rewrites "*" to "-" in the changelog)
+  clean = clean.replace(/^[*-]\s*/, '• ');
 
   // Remove [ ... ]( ... ) links
   clean = clean.replace(/\[.*?\]\(.*?\)/g, '');
@@ -49,8 +49,8 @@ let link = '';
 let inEntry = false;
 let inFeatures = false;
 let inBugFixes = false;
-const features: string[] = [];
-const bugFixes: string[] = [];
+const rawFeatures: string[] = [];
+const rawBugFixes: string[] = [];
 
 /**
  * We look for the first line starting with "## ".
@@ -108,16 +108,20 @@ for (let i = 0; i < lines.length; i++) {
       continue;
     }
 
-    // Gather feature lines
-    if (inFeatures && line.trim().startsWith('*')) {
-      features.push(cleanupLine(line));
-    }
-    // Gather bug-fix lines
-    if (inBugFixes && line.trim().startsWith('*')) {
-      bugFixes.push(cleanupLine(line));
+    const target = inFeatures ? rawFeatures : inBugFixes ? rawBugFixes : undefined;
+    if (target) {
+      if (/^[*-]\s/.test(line)) {
+        target.push(line);
+      } else if (/^\s+\S/.test(line) && target.length) {
+        // Prettier wraps long bullets onto indented continuation lines
+        target[target.length - 1] += ` ${line.trim()}`;
+      }
     }
   }
 }
+
+const features = rawFeatures.map(cleanupLine);
+const bugFixes = rawBugFixes.map(cleanupLine);
 
 // Use the repo name from an environment variable, or fall back
 const repoName = process.env.REPO_NAME ?? 'UNKNOWN-REPO';

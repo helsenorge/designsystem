@@ -1,3 +1,39 @@
+## [16.7.0](https://github.com/helsenorge/designsystem/compare/v16.6.1...v16.7.0) (2026-12-04)
+
+### Features
+
+- **icon:** sparkle har fått xs og xxs varianter
+  ([3540b18](https://github.com/helsenorge/designsystem/commit/3540b189046c804bdb3d4178b6fcf06659f96f6d)), closes
+  [#391745](https://github.com/helsenorge/designsystem/issues/391745)
+
+## [16.6.1](https://github.com/helsenorge/designsystem/compare/v16.6.0...v16.6.1) (2026-12-03)
+
+### Features
+
+- panel og dropdown får samisk og nynorsk
+  ([34dc076](https://github.com/helsenorge/designsystem/commit/34dc076a703ee8487bc2f812bec594d78b18fab7)), closes
+  [#391444](https://github.com/helsenorge/designsystem/issues/391444)
+
+### Bug Fixes
+
+- changelog slackMelding for beta ([256f37e](https://github.com/helsenorge/designsystem/commit/256f37e97024b04adac848f545394e626a4b8c9a)),
+  closes [#384259](https://github.com/helsenorge/designsystem/issues/384259)
+- useReturnFocusOnUnmount focus fix ([894feb1](https://github.com/helsenorge/designsystem/commit/894feb1d48a7a665ee744bf41fc51afb60b2234f)),
+  closes [#391456](https://github.com/helsenorge/designsystem/issues/391456)
+
+## [16.6.0](https://github.com/helsenorge/designsystem/compare/v16.5.1...v16.6.0) (2026-11-30)
+
+### Features
+
+- **filter:** nytt komponent filteroverviewtoggle
+  ([10e4a58](https://github.com/helsenorge/designsystem/commit/10e4a58398268a3b2cd16a4545b0a87f4d4edfcc)), closes
+  [#388174](https://github.com/helsenorge/designsystem/issues/388174)
+
+### Bug Fixes
+
+- typeError for MaxCharacters ([fb3e324](https://github.com/helsenorge/designsystem/commit/fb3e324e995b5c8f1e939b8c827c48207d73523d)),
+  closes [#388342](https://github.com/helsenorge/designsystem/issues/388342)
+
 ## [17.0.0-beta.2](https://github.com/helsenorge/designsystem/compare/v16.5.1...v17.0.0-beta.2) (2026-11-30)
 
 ### Bug Fixes

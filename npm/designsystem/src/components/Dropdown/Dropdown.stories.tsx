@@ -8,7 +8,6 @@ import type { StoryObj, Meta } from '@storybook/react-vite';
 import Dropdown, { DropdownBase } from './Dropdown';
 import { LanguageLocales } from '../../constants';
 import LanguageProvider from '../../utils/language';
-import Button from '../Button';
 import Checkbox from '../Checkbox';
 import Globe from '../Icons/Globe';
 import Label from '../Label';
@@ -293,12 +292,21 @@ return ('}<LanguageProvider<LanguageLocales> language={language}>
 
     return (
       <LanguageProvider<LanguageLocales> language={language}>
-        <Button onClick={() => setLanguage(LanguageLocales.NORWEGIAN)} variant="outline">
-          {'Bytt til bokmål'}
-        </Button>
-        <Button onClick={() => setLanguage(LanguageLocales.ENGLISH)} variant="outline">
-          {'Switch to English'}
-        </Button>
+        <Dropdown svgIcon={Globe} triggerText="Velg språk">
+          <Dropdown.SingleSelectItem text={'English'} asChild>
+            <button onClick={() => setLanguage(LanguageLocales.ENGLISH)} />
+          </Dropdown.SingleSelectItem>
+          <Dropdown.SingleSelectItem text={'Bokmål'} asChild defaultSelected>
+            <button onClick={() => setLanguage(LanguageLocales.NORWEGIAN)} />
+          </Dropdown.SingleSelectItem>
+          <Dropdown.SingleSelectItem text={'Nynorsk'} asChild defaultSelected>
+            <button onClick={() => setLanguage(LanguageLocales.NORWEGIAN_NYNORSK)} />
+          </Dropdown.SingleSelectItem>
+          <Dropdown.SingleSelectItem text={'Nordsamisk'} asChild defaultSelected>
+            <button onClick={() => setLanguage(LanguageLocales.SAMI_NORTHERN)} />
+          </Dropdown.SingleSelectItem>
+        </Dropdown>
+        <Spacer size="2xl" />
         <Spacer />
         <span>{`Valgt språk: ${language}`}</span>
         <Spacer />
