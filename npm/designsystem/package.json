@@ -958,7 +958,7 @@
     "sass": "^1.99.0",
     "storybook": "^10.3.6",
     "typescript": "~6.0.3",
-    "vite": "^8.0.11",
+    "vite": "^8.4.4",
     "vite-plugin-dts": "^5.0.0",
     "vitest": "^4.1.5"
   }
